@@ -1,0 +1,31 @@
+body { margin: 0; background: #F4F6F7; color: #1E2638; -webkit-font-smoothing: antialiased; }
+
+/* Chữ số hẹp cho số thứ tự, giờ, chỉ số */
+.num { font-family: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+
+/* Đường xé của phiếu */
+.perf { border-top: 2px dashed #D5DBE1; margin: 0 -24px; position: relative; }
+
+/* Khi in phiếu số: chỉ in phần .ticket */
+@media print {
+  body * { visibility: hidden; }
+  .ticket, .ticket * { visibility: visible; }
+  .ticket { position: fixed; inset: 0 auto auto 0; width: 80mm; border: none !important; }
+}
+
+/* Màn đăng nhập: màn hẹp thì ẩn nửa minh họa */
+@media (max-width: 860px) {
+  .login-split { grid-template-columns: 1fr !important; }
+  .login-art { display: none !important; }
+}
+
+/* Màn hình quầy: số vừa gọi nhấp nháy vài lần cho người đang chờ để ý */
+@keyframes counter-flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(142, 146, 232, 0); } 50% { box-shadow: 0 0 0 12px rgba(142, 146, 232, .55); } }
+.counter-flash { animation: counter-flash 1s ease-in-out 4; }
+@media (prefers-reduced-motion: reduce) { .counter-flash { animation: none; } }
+
+/* Trang thống kê: 6 ô chỉ số chia đều 6 / 3 / 2 / 1 cột theo bề rộng */
+.kpi-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1700px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .kpi-grid { grid-template-columns: minmax(0, 1fr); } }
